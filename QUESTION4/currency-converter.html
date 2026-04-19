@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currency Converter APP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card w-full max-w-md rounded-3xl overflow-hidden">
+    
+    <!-- Header -->
+    <div class="bg-gray-800 text-white py-6 text-center">
+      <h1 class="text-2xl font-bold tracking-wide">Currency Converter APP</h1>
+    </div>
+
+    <div class="p-8 space-y-8 bg-white">
+      
+      <!-- Enter Amount -->
+      <div>
+        <label class="block text-gray-600 text-sm font-medium mb-2">Enter Amount IN FRW</label>
+        <input 
+          type="number" 
+          id="amount"
+          placeholder="Enter amount"
+          class="w-full border border-gray-300 rounded-xl px-5 py-4 text-lg focus:outline-none focus:border-indigo-500 transition-colors">
+      </div>
+
+      <!-- Select Currency -->
+      <div>
+        <label class="block text-gray-600 text-sm font-medium mb-2">Select Currency</label>
+        <div class="relative">
+          <select id="toCurrency" 
+            class="w-full border border-gray-300 rounded-xl px-5 py-4 text-lg focus:outline-none focus:border-indigo-500 appearance-none">
+            <option value="USD">USD</option>
+            <option value="EUR">EURO</option>
+          </select>
+          <div class="absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none">
+            <i class="fa-solid fa-chevron-down text-gray-500"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rate -->
+      <div>
+        <label class="block text-gray-600 text-sm font-medium mb-2">Rate</label>
+        <input 
+          type="number" 
+          id="rate"
+          step="0.000001"
+          placeholder="Enter rate (e.g. 0.00076)"
+          class="w-full border border-gray-300 rounded-xl px-5 py-4 text-lg focus:outline-none focus:border-indigo-500 transition-colors">
+      </div>
+
+      <!-- Convert Button -->
+      <button 
+        onclick="convertCurrency()"
+        class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-4 rounded-2xl text-lg transition-all active:scale-95">
+        CONVERT
+      </button>
+
+      <!-- Result -->
+      <div>
+        <label class="block text-gray-600 text-sm font-medium mb-2">Result</label>
+        <div id="result" 
+          class="w-full bg-black text-white rounded-2xl px-6 py-8 min-h-[80px] flex items-center justify-center text-center text-xl font-medium">
+          Result Here ...
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function convertCurrency() {
+      const amount = parseFloat(document.getElementById('amount').value) || 0;
+      const rate = parseFloat(document.getElementById('rate').value) || 0;
+      const toCurrency = document.getElementById('toCurrency').value;
+
+      if (amount <= 0 || rate <= 0) {
+        document.getElementById('result').innerHTML = `
+          <span class="text-red-400 text-lg">Please enter valid amount and rate</span>
+        `;
+        return;
+      }
+
+      const converted = (amount * rate).toFixed(7);
+      
+      document.getElementById('result').innerHTML = `
+        <span class="text-3xl font-bold">${converted}</span>
+        <span class="ml-3 text-lg opacity-80">${toCurrency}</span>
+      `;
+    }
+  </script>
+
+</body>
+</html>
